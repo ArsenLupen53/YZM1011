@@ -11,12 +11,25 @@ Most common: is
 
 def word_counts(sentence):
     # TODO: write your solution here
-    pass
+    sentence = sentence.lower()
+    for ch in ".,!?":
+        sentence = sentence.replace(ch, "")
+    counts={}
+    for word in sentence.split():
+        if word in counts:
+            counts[word]+=1
+        else:
+            counts[word]=1
+    return counts
+    
 
 
 def most_common(counts):
     # TODO: write your solution here
-    pass
+    maks = max(counts.values())
+    for key in sorted(counts):
+        if maks == counts[key]:
+            return key
 
 
 counts = word_counts("Python is fun, and Python is easy!")

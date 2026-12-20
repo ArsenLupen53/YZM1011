@@ -15,7 +15,20 @@ None
 
 def analyze_temperatures(temps):
     # TODO: write your solution here
-    pass
+    temp = []
+    for i in temps:
+        if i<=60 and i>=-50:
+            temp.append(i)
+
+    if len(temp) == 0:
+        return "None"
+    else:
+        a=[]
+        a.append(max(temp))
+        a.append(min(temp))
+        a.append(sum(temp)/len(temp))
+        a.append(sum(i>(sum(temp)/len(temp)) for i in temp))
+    return tuple(a)
 
 
 print(analyze_temperatures([12, 18, 25, 999, 21]))

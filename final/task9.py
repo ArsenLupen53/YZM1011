@@ -15,7 +15,24 @@ Neither: ['Can']
 
 def club_report(records):
     # TODO: write your solution here
-    pass
+    names = set()
+    subjects = set()
+    chess = set()
+    music = set()
+    for record in records:
+        name,subject = record
+        names.add(name)
+        subjects.add(subject)
+        if subject == "Chess":
+            chess.add(name)
+        elif subject == "Music":
+            music.add(name)
+    
+    print("Clubs:",sorted(subjects))
+    print("Both:",sorted(chess & music))
+    print("Exactly one:",sorted(chess ^ music))
+    print("Neither:",sorted(names -(chess | music)))
+    
 
 
 club_report([("Ada", "Chess"), ("Mert", "Music"), ("Ada", "Music"), ("Ece", "Chess"),

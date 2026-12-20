@@ -18,7 +18,25 @@ Total: 337.50
 
 def restaurant_bill(menu, orders):
     # TODO: write your solution here
-    pass
+    total = 0
+    for buy in orders:
+        this = 0
+        name,quantity = buy
+        if name not in menu:
+            print(f"{name}: not on the menu")
+            continue
+        elif quantity < 0:
+            print(f"{name}: invalid quantity")
+            continue
+        this = quantity * menu[name]
+        print(f"{name}: {this}")
+        total += this
+    discount = 0
+    print(f"Subtotal: {total:.2f}")
+    if total > 300:
+        discount = total * 0.1
+    print(f"Discount: {discount:.2f}")
+    print(f"Total: {total-discount:.2f}")
 
 
 menu = {"soup": 60, "kebab": 180, "ayran": 25}

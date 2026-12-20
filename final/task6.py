@@ -18,7 +18,22 @@ Best student: 2 (93.33)
 
 def grade_table(grades):
     # TODO: write your solution here
-    pass
+    maks = 0
+    indeks = 0
+    for i in range(len(grades)):
+        print(f"Student {i+1}: {sum(grades[i])/len(grades[i]):.2f}")
+        if (sum(grades[i])/len(grades[i])) > maks:
+            maks = sum(grades[i])/len(grades[i])
+            indeks = i
+    for i in range(len(grades[0])):
+        toplam = 0
+        for j in range(len(grades)):
+            toplam+=grades[j][i]
+        print(f"Exam {i+1}: {toplam/len(grades)}")
+    
+    print(f"Best students: {indeks+1} ({sum(grades[indeks])/len(grades[indeks]):.2f})")
+
+
 
 
 grade_table([[70, 80, 90],

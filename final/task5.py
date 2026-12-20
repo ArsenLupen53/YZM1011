@@ -13,7 +13,13 @@ Expected output:
 
 def digit_stats(n):
     # TODO: write your solution here
-    pass
+    digits = []
+    if n == 0:
+        return 1,0,1
+    while(n!=0):
+        digits.append(n%10)
+        n = n//10
+    return len(digits),max(digits),sum(a%2==0 for a in digits)
 
 
 for n in [2026, 90817, 7, 0]:

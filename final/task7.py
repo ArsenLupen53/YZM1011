@@ -14,7 +14,15 @@ Expected output:
 
 def diamond(n):
     # TODO: write your solution here
+    for i in range(1,n+1):
+        row =" " * (n-i)
+        row+= "*"*(2*i-1)
+        print(row)
+    for i in range(n-1,0,-1):
+        row =" "*(n-i)
+        row+= "*"*(2*i-1)
+        print(row)
     pass
 
 
-diamond(3)
+diamond(5)
