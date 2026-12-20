@@ -18,7 +18,29 @@ x + 3 -> invalid input
 
 def calculate(expression):
     # TODO: write your solution here
-    pass
+    try:
+        first,ope,second = expression.split()
+        first = float(first)
+        second = float(second)
+
+    except:
+        return "invalid input"
+
+    if ope not in "*-+/":
+        return "unknown operator"
+
+
+    if ope =="+":
+        return first + second
+    elif ope =="-":
+        return first - second
+    elif ope=="*":
+        return first * second
+    elif ope=="/":
+        try:
+            return first / second
+        except:
+            return "cannot divide by zero"
 
 
 for e in ["10 / 4", "3 * 2.5", "7 - 9", "7 / 0", "x + 3", "8 +", "2 ^ 3"]:

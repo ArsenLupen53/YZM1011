@@ -20,7 +20,18 @@ Balances: {'Ada': 300, 'Mert': 300}
 
 def transfer(accounts, sender, receiver, amount):
     # TODO: write your solution here
-    pass
+    if sender == receiver:
+        return "Cannot transfer to the same account"
+    elif sender not in accounts or receiver not in accounts:
+        return "Unkown account"
+    elif amount < 0:
+        return "Amount must be positive"
+    elif accounts[sender] < amount:
+        return "Insufficient balance"
+    accounts[sender] -= amount
+    accounts[receiver] += amount
+    return "Transfer completed"
+
 
 
 accounts = {"Ada": 500, "Mert": 100}
