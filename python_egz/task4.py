@@ -12,7 +12,7 @@ def analyze_scores(scores):
     highest = max(scores)
     lowest = min(scores)
     average = sum(scores) / len(scores)
-    passing_scores = sum(1 if s >=70 else 0 for s in scores)
+    passing_scores = sum(s >=70 for s in scores)
 
     return f"highest: {highest}, lowest: {lowest}, average: {average:.2f}, passing: {passing_scores}"
 
